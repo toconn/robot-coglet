@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph L5["Application Layer — DEEP DIVE"]
+        direction LR
+        L5a[Robot behavior logic]
+        L5b[Tool / MCP definitions]
+        L5c[Conversation state]
+    end
+
+    subgraph L4["Orchestration — DEEP DIVE"]
+        direction LR
+        L4a[Streaming pipeline]
+        L4b[Barge-in handling]
+        L4c[Endpointing]
+    end
+
+    subgraph L3["Protocol — READ ONCE"]
+        direction LR
+        L3a[XiaoZhi WS protocol]
+        L3b[Session lifecycle]
+    end
+
+    subgraph L2["Models — BLACK BOX"]
+        direction LR
+        L2a[ASR]
+        L2b[LLM]
+        L2c[TTS]
+    end
+
+    subgraph L1["Embedded Audio — BLACK BOX"]
+        direction LR
+        L1a[I2S / DMA]
+        L1b[Opus codec]
+        L1c[ESP-SR / AFE]
+    end
+
+    L5 --> L4 --> L3 --> L2
+    L3 --> L1

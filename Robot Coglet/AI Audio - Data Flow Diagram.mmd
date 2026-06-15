@@ -1,0 +1,32 @@
+flowchart LR
+    User([User])
+    subgraph Device["ESP32-S3 Device"]
+        Mic[Mic / I2S]
+        WW[Wake Word + VAD]
+        Enc[Opus Encoder]
+        Dec[Opus Decoder]
+        Spk[Speaker / I2S]
+    end
+
+    subgraph Server["Backend Server"]
+        WS[WebSocket Handler]
+        ASR[ASR]
+        LLM[LLM Orchestrator]
+        TTS[TTS]
+        Tools[Tool / MCP Layer]
+    end
+
+    subgraph External["External / Optional"]
+        Frontier[Frontier LLM API]
+        Local[Local LLM]
+        Robot[Robot Controller]
+    end
+
+    User -- speech --> Mic --> WW --> Enc -- WSS / Opus --> WS
+    WS --> ASR --> LLM
+    LLM <--> Tools
+    Tools <--> Robot
+    LLM -. OpenAI-compat .-> Frontier
+    LLM -. OpenAI-compat .-> Local
+    LLM --> TTS --> WS
+    WS -- WSS / Opus --> Dec --> Spk -- speech --> User

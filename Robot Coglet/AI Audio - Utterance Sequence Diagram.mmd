@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant U as User
+    participant D as Device
+    participant S as Server
+    participant L as LLM
+    participant T as TTS
+
+    U->>D: "Hey Xiaozhi, ..."
+    D->>D: Wake word fires
+    D->>D: VAD: speech start
+    loop while speaking
+        D->>S: Opus frames (streaming)
+        S->>S: ASR partial transcripts
+    end
+    D->>D: VAD: speech end / endpoint
+    S->>L: Final transcript + context
+    L-->>S: Token stream
+    Note over S,T: TTS starts on first sentence,<br/>not on full LLM response
+    S->>T: Sentence chunk
+    T-->>S: Audio chunk
+    S-->>D: Opus frames (streaming)
+    D-->>U: Audible response
+    Note over U,D: Barge-in: if user speaks,<br/>device cancels playback,<br/>server cancels TTS + LLM

@@ -1,0 +1,883 @@
+# Robot
+<meta>index none<>
+
+<*>Meetup<>
+
+<*><doc?>Coglet<>
+<doc?>LeRobot Robot Arm<><>
+
+
+# Next
+
+## Next - Bring
+
+<*>I-Fix-It Tools
+Electronics<>
+
+<*>Arduino<>
+
+
+## Next - Buy
+
+ESP + Screen + Camera:
+<*><l https://www.waveshare.com>waveshare.com<>  ❯  <l https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668>ESP32-S3 2inch Capacitive Touch Display Development Board<>  $22<>
+
+RP2040 Kit:
+
+
+# Meetup
+
+### 2026.05.12
+
+Rick, Sam, Neil, Ester, Sasha, Naveen, Tiani
+(Steve)
+
+#### 05.12 - Parts List
+
+I2S Amplifier breakout board MAX98357A
+<l https://www.adafruit.com>adafruit.com<>  ❯  <l https://www.adafruit.com/product/3006>Adafruit I2S 3W Class D Amplifier Breakout<>
+
+#### 05.12 - Recommendations
+
+<l https://tailscale.com/>tailscale.com<>
+- for secure access to home and home devices over VPN.
+
+
+### 2026.04.21
+
+#### Servos
+
+Blue servos (plastic, 6v rated)
+<*>Resetting - <!>Take the horn / pointer off and move it to the start position!<><>
+
+
+#### Programming
+
+Using Espressif - esp-idf
+Testing with MicroPython
+
+
+#### Model Build
+
+Built the 3d model from parts + servos.
+
+
+
+### 2026.03.31
+
+Robot Arm
+<*>Ran MuJoCo simulator
+With Joy-Con (nintendo switch controllers)
+With X-Box controller<>
+
+Servos
+<*>Blue M0090 Servo (plastic)
+MG90S Servo (metal, quieter) (<n>better option<>)<>
+
+<b>Coglet:<>
+
+EasyEDA - Loaded EDA file:
+<*>Downloaded .epro file from github
+Exported BOM file (excel file)
+Exported Gerber file
+Exported Pick and Place file (excel file)<>
+
+JLCPCB:
+<*>Imported files
+Parts Selection - By JLCPCB
+PCBA Type - Picked Standard (due to through holes)<>
+
+XiaoZhi AI Voice Coding
+<*>Use VSCode + Espressif IDF plugin
+Setup Expressif environment first<>
+
+
+
+### 2026.03.25
+
+XiaoZhi voice frontend
+  -> speech / wake word / LLM intent
+  -> emits high-level car commands
+
+voice-agent bridge
+  -> translates intents into your existing car command model
+
+smartcar4activities bridge + UI
+  -> WebSocket bridge
+  -> telemetry
+  -> FPV dashboard
+  -> activity cards / classroom UX
+
+ESP32 + UNO car stack
+  -> actual motor/mode/camera behavior
+
+
+
+# Elegoo Smart Robot Car
+
+### Gear
+
+18650 battery x2
+Arduino
+ESP32 (for camera, wifi)
+Ultrasound
+Camera
+
+
+### Workings - sensors
+
+arduino
+- reads settings
+- sends as json
+
+
+### Computer Software
+
+NPM
+<*>Converts incoming TCP
+To websocket<>
+
+for browser
+
+
+### Port
+
+5173
+
+
+### ELEGOO Smart Robot Car Kit V4.0
+
+Car:
+<l>https://us.elegoo.com/products/elegoo-smart-robot-car-kit-v-4-0<>
+
+Tutorial:
+<l>https://www.elegoo.com/blogs/arduino-projects/elegoo-smart-robot-car-kit-v4-0-tutorial<>
+
+
+### Rick's Github & Code
+
+<l https://github.com>github<>  ❯  <l https://github.com/ricklon>ricklon<>  ❯
+
+<in><*><l https://github.com/ricklon/smartcar4activities>smartcar4activities<><>
+
+<*><l https://github.com/ricklon/agent-hub>agent-hub<>
+<l https://github.com/ricklon/xiaozhi-esp32>xiaozhi-esp32<><><>
+
+# Coglet
+
+## Coglet Project
+
+###### Coglet Youtube
+
+Youtube: <l https://www.youtube.com/@WillCogley>@WillCogley<>
+
+<l https://www.youtube.com/results?search_query=coglet>Coglet - Youtube Search<>
+
+<l https://www.youtube.com/shorts/CcwiXoYx7WM>Overview Short<>
+
+Eyes, very animated.
+<*>Snap together<>
+
+@ videos
+
+
+####### Coglet - Build Tutorial Video
+
+<l https://www.youtube.com/>youtube.com<>  ❯  <l https://www.youtube.com/watch?v=-7I-jFSNP2E>How to Build Coglet (Version B34)<> (19 mins)
+
+
+###### Coglet Project
+
+Kick starter
+
+Board - CogNog
+
+
+###### Coglet Github & Code
+<l https://github.com>github<>  ❯  <l https://github.com/will-cogley>will-cogley<>  ❯  <l https://github.com/will-cogley/Coglet>Coglet<>
+
+###### Coglet Official Site
+<l https://www.willcogley.com/>willcogley.com<>
+
+###### Coglet Robot - Official site
+<l https://nmrobots.com/>nmrobots.com<>
+
+###### Coglet Robot - Kick Starter
+<l https://www.kickstarter.com/projects/willcogley/coglet-open-source-3d-printable-robot-companion-kit>Coglet - Open-Source, 3D-Printable Robot Companion Kit<>
+
+
+## Coglet Parts
+
+#### Coglet Parts List
+
+<t>Brain<|>CogNog PCB
+CPU<|>ESP32S3<|>Wifi + Camera Processing
+CPU<|>RP2040<|>Real Time Servo Controls
+
+Body<|>3D printed parts
+
+Actuators<|>Servos
+Vision<|>Camera
+Audio In<|>Mic
+Audio Out<|>Speaker
+Software<|>XiaoZhi<>
+
+
+#### 3D Model (file)
+<l>https://github.com/will-cogley/Coglet/blob/main/3D%20Printing%20Files/CogletB34Parts.3mf<>
+
+
+### PCB / Circuit Board
+<l>https://github.com/will-cogley/Coglet/tree/main/PCB<>
+
+Contains epro file (EasyEDA).
+
+
+#### Servos
+Standard servos fit.
+
+Blue M0090 Servo (plastic)
+
+Possibly
+MG90S Servo (metal, quitere)
+
+
+#### Eyes
+<l>https://nmrobots.com/products/preorder-camera-compatible-ultra-realistic-eyes<>
+
+For camera - £50 (british pounds)
+
+
+## Coglet Voice
+
+### XiaoZhi AI
+<meta>index tags<>
+
+Pronounced: shyao jrrr (approximate)
+@ xiao-only, xiaozhi-only
+
+#### XiaoZhi AI - Official
+<l https://xiaozhi.me/>xiaozhi.me<>
+
+#### XiaoZhi AI - Github
+<l>https://github.com/78/xiaozhi-esp32<>
+
+#### XiaoZhi AI - Tutorial, Diagrams
+<l>https://www.waveshare.com/wiki/Xiaozhi_AI_Application_Tutorial<>
+
+#### Espressif ESP-IDF
+<l>https://github.com/espressif/esp-idf<>
+
+#### Espressif ESP-Box
+<l>https://github.com/espressif/esp-box<>  |  <l "https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md">Hardware Diagram<>
+
+Hardware for prototyping IoT, XiaoZhi AI.
+
+
+### XiaoZhi Architecture
+
+#### XiaoZhi Audio Diagrams
+
+<l "AI Audio - Data Flow Diagram.mmd">Data Flow Diagram<>
+
+<l "AI Audio - Learning Layers Diagram.mmd">Learning Layers Diagram<>
+
+<l "AI Audio - Utterance Sequence Diagram.mmd">Utterance Sequence Diagram<>
+
+
+#### XiaoZhi Wiring Diagram
+
+<image "XiaoZhi AI - Wiring Diagram.jpg">
+
+<l>https://github.com/78/xiaozhi-esp32/blob/main/docs/v1/wiring2.jpg<>
+
+
+### XiaoZhi Server
+
+#### XiaoZhi Server - Specs
+
+<*>Language - Python
+Audio - Received over WebSocket<>
+
+
+#### XiaoZhi Server - Github
+
+<l https://github.com>github.com<>  ❯  <l https://github.com/xinnan-tech/xiaozhi-esp32-server>xiaozhi-esp32-server<>
+
+
+
+# Prototypes
+
+
+### Prototype - Audio - Parts List
+
+Parts:
+<*>ESP32-S3
+Mic - INMP441
+Amp - MAX98357A I²S
+Speaker<>
+
+Parts - Adafruit:
+<*><l https://www.adafruit.com/product/6049>ICS-43434<> $5 (Better than INPM441)
+<l https://www.adafruit.com/product/3006>Amp - MAX98357A<> $6
+<l https://www.adafruit.com/product/3351>Speaker, 3W<> $4<>
+
+
+
+# LeRobot - Robot Arm
+
+###### SO-ARM100 - Github & Code
+
+<l https://github.com>github<>  ❯  <l https://github.com/TheRobotStudio>TheRobotStudio<>  ❯  <l https://github.com/TheRobotStudio/SO-ARM100>SO-ARM100<>
+
+
+# AI / IOT Frameworks
+
+
+### ESP-Claw
+
+<l https://esp-claw.com/en/>esp-claw.com<>
+
+<l https://github.com>github.com<>  ❯  <l https://github.com/espressif>espressif<>  ❯  <l https://github.com/espressif/esp-claw/>esp-claw<>
+
+
+# Printing Circuits
+
+
+### Basics
+
+<*>EasyEDA
+JLCPCB<>
+
+Files:
+<*>PCB
+BOM
+Pick and Place (CPL)<>
+
+
+### EasyEDA
+Electronic design app and website.
+
+<l https://easyeda.com/>easyeda.com<>
+@
+@ ezeda
+
+
+### JLCPCB
+Chinese PCB creator and parts.
+
+They are dirt cheap.
+
+<l>https://jlcpcb.com/<>
+
+
+### Stencil
+Used when manually placing board components.
+
+Laser cut
+For squeegying solder paste onto board (cutouts on stencil).
+
+
+
+# AI Processing
+
+
+### Seeed - AI Processing
+
+<l https://sensecraft.seeed.cc/ai/home>sensecraft.seeed.cc<>
+
+Pretrained Models
+
+
+# Online Shopping
+
+
+### Parts Store - Seeed Studio
+<l https://www.seeedstudio.com/>seeedstudio.com<>
+
+Boards and Kits.
+Lots of integrated components.
+@
+@ seed
+
+
+### Parts Store - Waveshare
+<l https://www.waveshare.com/>waveshare.com<>
+
+Boards and Kits.
+Lots of integrated components.
+
+
+# Tutorials
+@ learn
+
+### EasyEDA Tutorial
+<l>https://shawnhymel.com/911/getting-started-with-easyeda-part-3-pcb-layout/<>
+@
+@ ezeda
+
+
+# Fun Projects
+
+### Youtube - James Bruton
+
+<l>https://www.youtube.com/@jamesbruton<>
+
+Recommended by Rick (robotics, servos, arduino)
+@
+@ videos
+
+
+### Video - Six Servo Dog
+
+<l>https://www.youtube.com/watch?v=2eKb_2N0SBI<>
+
+Open Source
+<l>https://github.com/XRobots/YouCanBuildDog<>
+@
+@ github, youtube
+
+
+
+# File Extensions
+
+### .epro
+EDA circuit board design document.
+
+### .ger, .gerber, .gbr
+Gerber circuit board image file.
+
+
+
+# Desktop Apps
+@
+@ software
+
+### App - EazyEDA Pro (Circuit Board / PCB Design)
+Free but proprietary viewing / editing app for .epro files.
+
+Pro tool free for customers with the expectation that your boards will be printed by JLCPCB or LCSC (parent company owns all).
+
+<l https://easyeda.com>easyeda.com<>  ❯  <l https://easyeda.com/page/download>Downloads<>
+@
+@ eda
+
+
+### App - KiCad (Open Source Curcuit Board / PCB Design)
+Open source PCB design software.
+
+Can import .epro (EazyEDA file format)
+
+<l https://www.kicad.org>kicad.org<>  ❯  <l https://www.kicad.org/download/>Downloads<>  ❯  <l https://www.kicad.org/download/macos/>MacOS<>
+@
+@ eda
+
+
+### App - Fritzing (Breadboard Designer)
+
+<l https://fritzing.org>fritzing.org<>  ❯  <l https://fritzing.org/download/>Downloads<>
+
+<l https://github.com>github.com<>  ❯  <l https://github.com/fritzing>fritzing<>  ❯  <l https://github.com/fritzing/fritzing-app>fritzing-app<>
+
+
+
+# Acronyms
+@ glossary, glossary-only, acronyms-only, acronym-only
+
+### AEC
+Acoustic Echo Cancellation.
+
+Stops the device from hearing its own speaker output as input. Without it, the bot interrupts itself. Non-negotiable for full-duplex.
+
+
+### AFE
+Audio Front-End.
+
+Espressif's DSP pipeline: noise suppression, AEC, beamforming, VAD, wake-word — wrapped together. Runs on-device before audio leaves.
+
+
+### ASR
+Automatic Speech Recognition.
+
+Audio → text. Whisper, SenseVoice, FunASR. The "ears" of the system. Quality varies wildly by language and accent.
+
+
+### BOM
+Bill of Materials (for printing)
+
+
+### CPL
+Component Placement List
+
+
+### DMA
+Direct Memory Access.
+
+Lets the I2S peripheral write audio samples to RAM without bothering the CPU. Critical for keeping audio glitch-free.
+
+
+### DSP
+Digital Signal Processing.
+
+Audio filtering, echo cancellation, beamforming. Done on-device or in firmware/server. Espressif's AFE (Audio Front-End) is a DSP library.
+
+
+### EDA
+Electronic Design Automation
+
+
+### ESP-IDF
+Espressif IoT Development Framework
+
+
+### I<super>2<>C
+Inter-Integrated Circuit
+(Serial Communication Protocol)
+
+Same as IIC, I<super>2<>C, I2C, I Squared C
+@
+@ i2c
+
+
+### I2S
+Inter-IC Sound.
+
+Digital audio bus protocol. How the ESP32 talks to the mic and amplifier. Three wires: bit clock, word select, data.
+
+
+### IDF
+(ESP-)IoT Development Framework.
+
+Espressif's official C/C++ SDK. The XiaoZhi firmware is an ESP-IDF project. Use version 5.3+.
+
+
+### IMU
+Inertial Measurement Unit
+
+
+### LDO
+Low-dropout regulator
+
+
+### LLM
+Large Language Model.
+
+Claude, GPT, Qwen, DeepSeek, Llama. The "brain." In this stack, accessed via OpenAI-compatible HTTP API.
+
+
+### MCP
+Model Context Protocol.
+
+Anthropic-originated open standard for letting LLMs call external tools/services. In XiaoZhi, used for the LLM-to-robot bridge ("turn on light", "wave arm").
+
+
+### MEMS
+Micro-Electro-Mechanical Systems.
+
+The technology behind modern tiny digital mics (INMP441, ICS-43434). Solid-state, I2S output, cheap.
+
+
+### NS
+Noise Suppression.
+
+Filters out fans, traffic, HVAC. Often part of AFE.
+
+
+### OTA
+Over-The-Air (update).
+
+Firmware updates pushed over Wi-Fi. XiaoZhi server has a `/xiaozhi/ota/` endpoint for this.
+
+
+### PCM
+Pulse Code Modulation.
+
+Raw uncompressed digital audio (just samples). What I2S delivers. Big — needs compression before going over the network.
+
+
+### PSRAM
+Pseudo-Static RAM.
+
+External RAM chip on the ESP32-S3 module. The internal SRAM is too small for audio buffers + models; PSRAM (typically 8MB) is mandatory for this kind of work.
+
+
+### ROS
+Robot Operating System
+
+
+### RTC
+Real-Time Communication.
+
+Umbrella term for low-latency audio/video. WebRTC is the web standard; some voice stacks use it instead of raw WebSocket for better network resilience.
+
+
+### SoC
+System on a Chip.
+
+The ESP32-S3 itself — CPU, Wi-Fi, Bluetooth, peripherals on one die.
+
+
+### SR
+Speech Recognition.
+
+Confusingly: "ESP-SR" is Espressif's on-device speech library (wake word + simple commands), <i>not<> full ASR.
+
+
+### SSE
+Server-Sent Events.
+
+One-way streaming over HTTP. Used in some MCP integrations. Simpler than WebSocket but unidirectional.
+
+
+### STT
+Speech-to-Text.
+
+Same thing as ASR. Different communities prefer different acronyms.
+
+
+### TTS
+Text-to-Speech.
+
+Text → audio. EdgeTTS (free, decent), Piper (local), CosyVoice / FishSpeech (high quality, heavier), ElevenLabs (commercial). The "mouth."
+
+
+### VAD
+Voice Activity Detection.
+
+Cheap algorithm that decides "is someone talking right now?" Runs continuously on-device to avoid streaming silence to the server. WebRTC VAD and Silero are the common ones.
+
+
+### VLLM / VLM
+Vision Language Model.
+
+LLM that also accepts images. Qwen-VL, GPT-4V, Claude with vision. Note: "vLLM" (lowercase v) is also a popular *inference engine* — context disambiguates.
+
+
+### WS / WSS
+WebSocket / WebSocket Secure.
+
+Persistent bidirectional TCP connection over HTTP(S). The transport for streaming audio between device and server. WSS = TLS-wrapped.
+
+
+### WW / KWS
+Wake Word / Keyword Spotting.
+
+Tiny on-device model that listens for "Hey X" and triggers the rest of the pipeline. Runs always-on, must be cheap. ESP-SR is Espressif's implementation.
+
+
+
+# Terms
+@ glossary, glossary-only, terms-only, term-only
+
+### Barge-In
+User interrupts the bot mid-response. Hard to implement well — requires AEC (so the bot doesn't hear itself), simultaneous mic capture during TTS playback, and clean cancellation of in-flight TTS. Quality differentiator between toy and product-grade voice systems.
+
+
+### Brother Xia / 虾哥 / Tenclass
+Original author of the XiaoZhi firmware (<c>78/xiaozhi-esp32<>). Operates the public reference server at <c>api.tenclass.net<>. Useful for first-flash sanity checks; not where you want production traffic going.
+
+
+### Cloud Inference
+Running models on a server (yours or rented). Default for ASR + LLM + TTS in this stack. Latency cost: one network round trip per stage, mitigated by streaming.
+
+
+### Coglet
+The robotics project you're building. An open-source animatronic head/companion robot. The voice AI is one subsystem; motors, servos, and behavior are others. Keep them decoupled.
+
+
+### Component Placement List (CPL)
+Parts pick and place file.
+
+
+### Digital Twin
+A live virtual replica of a physical system, kept in sync with real-world data so you can simulate, monitor, or predict its behavior.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Digital_twin>Digital twin<>
+
+
+### Edge Inference / On-Device Model
+Running a model directly on the ESP32 (or any constrained device). Feasible for wake word, infeasible for serious LLMs. The size gap is several orders of magnitude.
+
+
+### Electronic Design Automation (EDA)
+Electronics design software.
+
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Electronic_design_automation>Electronic design automation<>
+
+
+### End-of-Speech / Endpointing
+Deciding when the user stopped talking so you can send the utterance to ASR. Naive: silence threshold. Better: VAD + timeout + ASR confidence. Get this wrong and the bot either interrupts the user or waits forever.
+
+
+### ESP32 - MPU Summary
+
+<t striped grid><h>Chip<|>CPU arch<|>Max clock<|>SRAM<|>PSRAM<|>AI/SIMD<|>Wi-Fi<|>Bluetooth<|>802.15.4<|>USB OTG<|>GPIOs<>
+<b>ESP32<> (classic)<|>Dual-core Xtensa LX6<|>240 MHz<|>520 KB<|>Quad<|>No<|>4 (b/g/n)<|>Classic + BLE 4.2<|>No<|>No<|>34
+<b>ESP32-S2<><|>Single-core Xtensa LX7<|>240 MHz<|>320 KB<|>Quad/Octal<|>No<|>4<|>None<|>No<|>Yes<|>43
+<b>ESP32-S3<><|>Dual-core Xtensa LX7<|>240 MHz<|>512 KB<|>Octal (OPI)<|>Yes (128-bit vector)<|>4<|>BLE 5.0<|>No<|>Yes<|>45
+<b>ESP32-C3<><|>Single-core RISC-V<|>160 MHz<|>400 KB<|>None<|>No<|>4<|>BLE 5.0<|>No<|>Serial/JTAG only<|>22
+<b>ESP32-C6<><|>HP RISC-V + LP RISC-V<|>160 / 20 MHz<|>512 KB + 16 KB LP<|>None<|>No<|>6 (802.11ax)<|>BLE 5.3<|>Yes<|>Serial/JTAG only<|>30<>
+
+Notes:
+
+<*><b>C3<> = cost-optimized Wi-Fi+BLE node. Drop-in mental replacement for classic ESP32 in single-radio designs, RISC-V toolchain.
+<b>S3<> = the "heavy" chip: USB OTG, camera/LCD interfaces, octal PSRAM, vector instructions for edge ML. Pick it when the stack is display/audio/camera.
+<b>C6<> = the only one of the three with 802.15.4 + Wi-Fi 6. The LP core handles always-on/background tasks during sleep.
+<b>Bluetooth Classic<> exists <I>only<> on the original ESP32. Everything since is BLE-only — a common migration trap if you depend on BT Classic profiles (e.g. A2DP, SPP).<>
+
+AI Opinion:
+For new home-automation work targeting Matter/Thread, C6 is the forward-looking default.
+C3 only if you're cost-bound and Wi-Fi+BLE suffices.
+@
+@ microprocessors, line
+
+
+### ESP32-S3
+The specific SoC variant XiaoZhi targets. Has vector instructions useful for the wake-word model, plus PSRAM support. The plain ESP32 lacks both — don't use it for this.
+
+
+### Espressif
+The Chinese semiconductor company that makes the ESP32 and ESP8266.
+
+
+### Frontier Model
+Top-tier proprietary LLM (Claude Opus, GPT-5, Gemini Ultra-class). Highest quality, API-only, paid. Contrasted with "local" or "open-weight" models.
+
+
+### Full-Duplex
+Both sides can talk at once. Required for natural conversation (barge-in, backchannels like "uh-huh"). Half-duplex = walkie-talkie style, one at a time.
+
+
+### Gerber Format
+Defacto file format for PCB circuit board images.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Gerber_format>Gerber Format<>
+
+
+### Hybrid Architecture
+On-device wake word + cloud everything else. The XiaoZhi default. Best of both: privacy/latency for the trigger, capability for the conversation.
+
+
+### Inertial Measurement Unit (IMU)
+Motion sensor
+
+Measures acceleration, Gyro XYZ, yaw
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Inertial_measurement_unit>Inertial Measurement Unit<>
+
+
+### Intent Recognition
+Older term for "figure out what the user wants." Pre-LLM, this was a separate ML classification step. Modern stacks fold it into LLM tool-calling. XiaoZhi server supports both modes (`function_call` vs `intent_llm`).
+
+
+### Inter-Integrated Circuit (IIC / I<super>2<>C)
+Serial Communications Protocol
+
+An interface between a micro controller and a device. Requires 2 wires to communicate (Serial Clock Line, Serial Data (line)).
+
+Wikipedia: <l https://en.wikipedia.org/wiki/I2C>I2C<>
+@
+@ i2c
+
+
+### Inter-Integrated Circuit Sound (I<super>2<>S / IIS)
+Digital serial protocol specifically for audio.
+
+Transmits 2 channel pulse-code modulated (PCM) digital audio.
+Data is not compressed so takes a lot of bandwidth.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/I2S>I2S<>
+
+
+### Kinematics
+The math that converts between joint angles and end-effector position — no forces, just geometry and motion.
+
+The math of how positions, velocities, and joint angles map to end-effector poses — forward (joints → position) and inverse (position → joints) — without caring about forces or torques.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Kinematics>Kinematics<>
+
+
+### LiteLLM
+Popular Python proxy/library that translates OpenAI-format calls to any LLM provider. Useful for putting Claude or Gemini behind XiaoZhi's "OpenAI-compatible" assumption.
+
+
+### Low-dropout regulator (LDO)
+DC Line voltage regulator that operates all the way down to very close to the output voltage.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Low-dropout_regulator>Low-dropout regulator<>
+
+
+### MuJoCo
+Robot simulator / simulation code.
+
+<l https://mujoco.org/>mujoco.org<>
+
+
+### OpenAI-Compatible API
+A <l>de facto<> standard: any LLM provider exposing the <c>/v1/chat/completions<> endpoint with OpenAI's request/response shape. Lets you swap LLMs without code changes. Anthropic, local Ollama, vLLM, LM Studio, and dozens of clouds all support it (sometimes via a shim like LiteLLM).
+
+
+### Open-Weight Model
+LLM whose weights are downloadable and runnable yourself. Llama, Qwen, DeepSeek, Mistral. "Open source" is a misnomer (training data and code usually aren't released); "open weight" is more accurate.
+
+
+### Opus
+The audio codec used between device and server. Designed for low-latency voice; ~16-32 kbps gives toll-quality speech. Open standard, royalty-free, hardware-friendly. The right answer; don't fight it.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Opus_(audio_format)>Opus (audio format)<>
+
+
+### Pseudo-static RAM (PSRAM)
+External RAM chip on a microprocessor (e.g. ESP32).
+
+It is dynamic RAM with built-in refresh and address-control circuitry to make it behave similarly to static RAM.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Dynamic_random-access_memory#PSRAM>Pseudostatic RAM<>
+@
+@ pseudostatic
+
+
+### Pulse-code Modulation (PCM)
+Digital representation of analog signal.
+
+The analog signal is segmented with each segment's aplitude is converted into a digital value.
+
+Wikipedia: <l https://en.wikipedia.org/wiki/Pulse-code_modulation>Pulse-code modulation<>
+
+
+### Push-to-Talk
+User holds a button to speak. Sidesteps wake-word and AEC problems entirely. Ugly but reliable — good prototype default.
+
+
+### Round-Trip Latency
+Time from "user stops talking" to "bot starts talking." Target: under 1.5s feels conversational, 3s+ feels broken. Streaming TTS + streaming ASR + a fast LLM is the only way to hit it.
+
+
+### Self-Hosted
+You run the server. Implies you control data flow, pay for the compute, and handle ops. The XiaoZhi server is designed for this.
+
+
+### Streaming (ASR/TTS/LLM)
+Producing or consuming output token-by-token / chunk-by-chunk rather than waiting for completion. Streaming TTS is the single biggest latency win in voice systems — you start speaking before the LLM finishes thinking.
+
+
+### Time-to-First-Token (TTFT)
+LLM-specific: how long until the model produces its first output token. Drives perceived responsiveness. Frontier APIs: 200-800ms. Local 7B on CPU: 5-15s — why local LLM is hard for voice.
+
+
+### Tool Calling / Function Calling
+LLM emits a structured request (JSON) saying "call this function with these args" instead of plain text. The orchestrator executes the call, feeds the result back. The mechanism by which an LLM controls a robot.
+
+
+### Voiceprint / Speaker ID
+Recognizing <l>who<> is talking, not what they're saying. XiaoZhi server supports this for multi-user scenarios.
+
+
+### Wake Word
+The phrase that activates the assistant ("Hey Siri", "Alexa", "Xiaozhi"). Detected on-device by a tiny always-on model. Custom wake words are technically possible but quality varies; expect false positives.
+
+
+### Wake-on-Voice
+Device sleeps until VAD detects audio, then wakes the wake-word detector, then wakes the network stack. Power optimization for battery devices.
+
