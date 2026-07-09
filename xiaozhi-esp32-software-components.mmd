@@ -1,0 +1,82 @@
+%% xiaozhi-esp32 firmware — major software components
+%% Device-side (on-ESP32) architecture. The AI itself lives on the server.
+graph TD
+    subgraph Entry["Entry"]
+        MAIN["main.cc<br/>app_main()"]
+    end
+
+    subgraph Core["Core orchestration"]
+        APP["Application (singleton)<br/>event loop + Schedule()"]
+        FSM["DeviceStateMachine<br/>Idle/Listening/Speaking/..."]
+        EVT(["FreeRTOS event group<br/>~13 MAIN_EVENT_* bits"])
+    end
+
+    subgraph HAL["Hardware abstraction"]
+        BOARD["Board (singleton)<br/>abstract HAL"]
+        WIFIB["WifiBoard / Ml307Board /<br/>DualNetworkBoard"]
+        BSPEC["~90 concrete boards<br/>boards/&lt;name&gt;/ (otto-robot, ...)"]
+    end
+
+    subgraph Audio["Audio pipeline (3 FreeRTOS tasks)"]
+        AS["AudioService"]
+        WW["WakeWord<br/>Afe / Esp / Custom"]
+        AP["AudioProcessor<br/>AFE: VAD + AEC + NS"]
+        OPUS["Opus encode / decode"]
+        CODEC["AudioCodec (HAL)<br/>ES8311 / ES8388 / Box"]
+    end
+
+    subgraph Comms["Server communication"]
+        PROTO["Protocol (abstract)"]
+        WS["WebsocketProtocol<br/>JSON + binary Opus"]
+        MQTT["MqttProtocol<br/>MQTT JSON + AES-UDP Opus"]
+        OTA["Ota<br/>activation + config + update"]
+    end
+
+    subgraph Control["AI hardware control"]
+        MCP["McpServer (singleton)<br/>AddTool() registry"]
+        TOOLS["Tools: volume, brightness,<br/>lamp, camera, servos, ..."]
+    end
+
+    subgraph IO["UI / peripherals"]
+        DISP["Display<br/>LCD / OLED / LVGL / emoji"]
+        LED["Led<br/>strip / gpio"]
+        SET["Settings (NVS)"]
+        ASSETS["assets<br/>sounds / fonts / i18n"]
+    end
+
+    SERVER(["xiaozhi-esp32-server<br/>STT + LLM + TTS"])
+
+    MAIN --> APP
+    APP --> FSM
+    APP <--> EVT
+    APP --> AS
+    APP --> PROTO
+    APP --> OTA
+    APP --> MCP
+    APP --> BOARD
+
+    BOARD --> WIFIB --> BSPEC
+    BOARD --> CODEC
+    BOARD --> DISP
+    BOARD --> LED
+
+    AS --> WW
+    AS --> AP
+    AS --> OPUS
+    AS --> CODEC
+
+    PROTO --> WS
+    PROTO --> MQTT
+    OTA -. selects transport .-> PROTO
+    WS <--> SERVER
+    MQTT <--> SERVER
+
+    MCP --> TOOLS
+    MCP <-. mcp messages .-> PROTO
+    BSPEC -. InitializeTools() .-> MCP
+    SERVER -. tool calls .-> MCP
+
+    APP --> SET
+    APP --> ASSETS
+    APP --> DISP
+    APP --> LED

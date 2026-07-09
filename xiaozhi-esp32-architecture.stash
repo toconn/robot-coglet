@@ -1,0 +1,88 @@
+# XiaoZhi ESP32 Firmware — Architecture
+<meta>index: none<>
+
+The device-side firmware for the XiaoZhi AI chatbot, running on the ESP32. This is the code that lives on the physical device; the AI intelligence (speech-to-text, LLM, text-to-speech) lives in the separate <c>xiaozhi-esp32-server<> project. Reviewed 2026-06-17 against the <c>main<> branch.
+
+Companion diagrams: <c>xiaozhi-esp32-software-components.mmd<> and <c>xiaozhi-esp32-hardware-components.mmd<> (sibling files).
+
+## What this code does
+
+The firmware is a real-time <b>audio I/O and hardware-control client<>. Its job loop is: capture mic audio, detect a wake word, stream audio to the server, play back the server's spoken reply, and let the server's AI control the hardware (LEDs, volume, servos, camera) via remotely-callable "tools".
+
+The intelligence is remote. This codebase is the embedded client: audio capture/playback, wake-word/VAD, codec, network transport, hardware abstraction, and a tool registry the AI can drive.
+
+It is a mature, well-factored codebase supporting ~90 boards, built on ESP-IDF and FreeRTOS. The architecture is modular: a handful of abstract interfaces, each with swappable implementations.
+
+## Principal components
+
+### Application — the orchestrator
+
+Files: <c>main/application.cc<>, <c>main/application.h<>. Entry point: <c>main/main.cc<> calls <c>Application::GetInstance().Initialize()<> then <c>Run()<>.
+
+A singleton owning the main loop. It is event-driven: a FreeRTOS event group with ~13 bits (<c>MAIN_EVENT_WAKE_WORD_DETECTED<>, <c>MAIN_EVENT_SEND_AUDIO<>, <c>MAIN_EVENT_STATE_CHANGED<>, ...). <c>Run()<> (<c>application.cc:165<>) blocks on those bits and dispatches to handlers. Other tasks and callbacks just set bits or call <c>Schedule()<> to push work onto the main task — so all orchestration logic runs single-threaded and lock-light. This is the file to touch to change device behavior.
+
+### DeviceStateMachine — the lifecycle
+
+Files: <c>main/device_state_machine.cc/.h<>, <c>main/device_state.h<>.
+
+A validated state machine over <c>Starting<>, <c>WifiConfiguring<>, <c>Idle<>, <c>Connecting<>, <c>Listening<>, <c>Speaking<>, <c>Upgrading<>, <c>Activating<>, <c>AudioTesting<>, <c>FatalError<>. Transitions are checked (<c>IsValidTransition<>) and observers are notified via callback (<c>AddStateChangeListener<>). Most behavior is "on entering state X, do Y." This is the conceptual backbone.
+
+### Board — the hardware abstraction layer
+
+Files: <c>main/boards/<>, <c>main/boards/common/board.h<>. This is the most important extensibility seam.
+
+<c>Board<> is an abstract base exposing <c>GetAudioCodec()<>, <c>GetDisplay()<>, <c>GetLed()<>, <c>GetNetwork()<>, <c>GetCamera()<>, etc. Each of ~90 boards is a subclass in its own directory, registered through one macro: <c>DECLARE_BOARD(MyCustomBoard)<> defines <c>create_board()<> returning <c>new MyCustomBoard()<>.
+
+Board selection is build-time: a Kconfig choice (<c>Kconfig.projbuild<>) maps to a directory via <c>main/CMakeLists.txt<>, which globs that board's <c>*.cc<>. A board directory typically holds just <c>config.h<> (GPIO pins), <c>config.json<> (chip target plus build flags), and <c>xxx_board.cc<>. Boards inherit from <c>WifiBoard<>, <c>Ml307Board<> (cellular), or <c>DualNetworkBoard<> (WiFi + cellular fallback).
+
+### Protocol — server communication
+
+Files: <c>main/protocols/<>.
+
+Abstract <c>Protocol<> interface (<c>protocol.h<>) with two implementations. WebSocket (<c>websocket_protocol.cc<>): JSON control plus binary Opus frames over one connection. MQTT+UDP (<c>mqtt_protocol.cc<>): JSON control over MQTT, AES-CTR-encrypted Opus audio over UDP. Transport is chosen at runtime based on what the OTA/activation server returns (<c>application.cc:480<>). JSON messages are small and typed: <c>hello<>/<c>goodbye<>, <c>listen<> (start/stop/detect), <c>abort<>, <c>mcp<>. Audio is Opus, framed by <c>BinaryProtocol2<>/<c>BinaryProtocol3<> structs.
+
+### AudioService — the real-time audio pipeline
+
+Files: <c>main/audio/<> (notably <c>audio_service.cc/.h<>, <c>processors/<>, <c>wake_words/<>, <c>codecs/<>). The most performance-sensitive part.
+
+Two data flows across three FreeRTOS tasks. Uplink: Mic to resample-16k to WakeWord/AudioProcessor(VAD+AEC) to Opus encode to send queue to Protocol. Downlink: Protocol to decode queue to Opus decode to resample to playback queue to Speaker. <c>AudioInputTask<> (core 0, high priority) reads the codec and feeds the wake-word/processor; <c>OpusCodecTask<> does encode and decode; <c>AudioOutputTask<> drains decoded PCM to the speaker.
+
+Swappable engines, selected at compile time: wake word (<c>AfeWakeWord<> / <c>EspWakeWord<> / <c>CustomWakeWord<>), audio processor (<c>AfeAudioProcessor<> with AEC+NS+VAD, or <c>NoAudioProcessor<>), and codec HAL (<c>Es8311<>, <c>Es8388<>, <c>Box<>, ...).
+
+### McpServer — how the AI controls the hardware
+
+Files: <c>main/mcp_server.cc/.h<>.
+
+The device exposes "tools" to the server's LLM over MCP (Model Context Protocol). You register a named, typed, documented callback, and the LLM can decide to call it. Common tools (volume, brightness, status, photo) are registered in <c>AddCommonTools()<>; board-specific tools go in each board's <c>InitializeTools()<>. This is the key seam for a robot: expose actuators and sensors as tools, and the server-side AI can drive them.
+
+### Supporting pieces
+
+<c>Ota<> (<c>main/ota.cc/.h<>) — firmware update plus activation/config fetch. <c>Settings<> (<c>main/settings.cc/.h<>) — NVS persistence. <c>Display<> / <c>Led<> (<c>main/display/<>, <c>main/led/<>) — LVGL/LCD/OLED/emoji-face UIs and LED strips. <c>assets<> (<c>main/assets.cc<>, <c>main/assets/<>) — sounds, fonts, language strings.
+
+## How a request flows
+
+A wake-word-to-reply round trip, end to end:
+
+<* decimal><c>AudioInputTask<> feeds mic PCM to the wake-word engine.
+Wake word fires; <c>MAIN_EVENT_WAKE_WORD_DETECTED<> is set; <c>Application<> transitions to <c>Listening<> and opens the audio channel.
+The audio processor runs VAD/AEC, emits clean PCM; <c>OpusCodecTask<> encodes it; the protocol streams Opus to the server.
+The server does STT + LLM + TTS and streams Opus back; the state moves to <c>Speaking<>.
+Incoming Opus is decoded and played; if the LLM wants to act on the device, it sends an <c>mcp<> message that invokes a registered tool.<>
+
+## How easy is it to alter?
+
+The codebase is deliberately easy to extend at its seams and harder to change at its core.
+
+<html-block>\<t><><html-block>\<h><>Change\<|>Difficulty\<|>Where\<> Give the AI a new hardware capability (servo, LED)\<|>Easy\<|>One <c>AddTool(...)<> in a board's <c>InitializeTools()<> Support new physical hardware / custom PCB\<|>Moderate\<|>New <c>boards/\<name>/<> (config.h + config.json + board.cc), one Kconfig entry, one CMake branch Change device behavior (greeting, wake logic, buttons)\<|>Moderate\<|><c>application.cc<> event handlers + state machine Add a new audio codec chip / wake-word engine\<|>Moderate\<|>Implement <c>AudioCodec<> / <c>WakeWord<> interface, wire via <c>\#ifdef<> Swap or modify the server protocol\<|>Moderate-Hard\<|>New <c>Protocol<> subclass + selection logic; must match server Restructure the audio task/queue model\<|>Hard\<|><c>audio_service.cc<> — real-time, multi-threaded, timing-sensitive\<>
+
+### What helps
+
+Clean interface/implementation separation; dependency injection (the board is passed in, not reached for); an observer-based state machine; and the MCP tool system. The common robot tasks — "let the AI control this new motor/sensor" and "run on my custom board" — are low-effort and localized to one or two files.
+
+### What gets in the way
+
+It is a big, fast-moving upstream project: ~90 boards, a 49 KB <c>CMakeLists.txt<>, a 35 KB <c>Kconfig<>. Keeping a fork in sync with upstream is the real long-term cost. There is heavy compile-time configuration via Kconfig <c>\#ifdef<>s — flexible, but you reason about variants at build time. The audio pipeline is the one place to be careful: three coordinated FreeRTOS tasks, queues sized in milliseconds, AEC timestamp tracking — changes there can cause dropouts or echo. Some comments are in Chinese (Chinese-origin project), and the top-level project docs (<c>docs/README.md<>) are essentially empty, so the code and per-subsystem READMEs (<c>main/audio/README.md<>, <c>docs/websocket.md<>, <c>docs/mcp-*.md<>) are the real source of truth.
+
+## Implications for Coglet
+
+To make this an interactive robot you almost never touch the core. Start from a board like <c>otto-robot<> (it already does servos, movements, an emoji face, and custom MCP tools) or create your own board directory for your wiring. Then expose your robot's actuators and sensors as MCP tools so the server-side AI can drive them. Both are additive, localized changes. The harder work — audio streaming, wake word, server protocol, state lifecycle — is already done and is the part to leave alone.

@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.7.2026-04-14.CD-2576-0-394a8bb4" icon="Search.png" search="note">
+    <title>Search</title>
+    <instances>
+        <instance moduleIdRef="Adafruit-_dcbb7565705c82174b919c58969ffada_1_9B" modelIndex="85413451" path="Adafruit-_dcbb7565705c82174b919c58969ffada_1_9B.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-RA" modelIndex="85413452" path="sparkfun-connectors-m06-ra.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-Temp-v12" modelIndex="85413454" path="LilyPad-Temp-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-XBee-v15" modelIndex="85413456" path="LilyPad-XBee-v15.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_2584f48bf4f8fe4c85a17f6ef555d859_1_39" modelIndex="85413458" path="Adafruit-_2584f48bf4f8fe4c85a17f6ef555d859_1_39.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-1X06-SMD_EDGE_FEMALE" modelIndex="85413459" path="sparkfun-connectors-m06-1x06-smd_edge_female.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Joystick_Shield-v14" modelIndex="85413461" path="Joystick_Shield-v14.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_615d694f10231409a5bdfabf3a0b4c7e_1_46" modelIndex="85413462" path="Adafruit-_615d694f10231409a5bdfabf3a0b4c7e_1_46.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_6e6e83db5bb8e3300b6cc3c4c1ae7879_1_B5" modelIndex="85413463" path="Adafruit-_6e6e83db5bb8e3300b6cc3c4c1ae7879_1_B5.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="JST-VHR-3N" modelIndex="85413464" path="JST-VHR-3N.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="bareconductive_touchboard" modelIndex="85413465" path="bareconductive_touchboard.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_ec7ad5cf04ef0b392e3aedfc323c36a4_1_3F" modelIndex="85413466" path="Adafruit-_ec7ad5cf04ef0b392e3aedfc323c36a4_1_3F.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Tricolor-LED v16" modelIndex="85413467" path="Tricolor-LED v16.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_d4a0bd61a9860cbdc506cc4c8bf0e785_1_BB" modelIndex="85413469" path="Adafruit-_d4a0bd61a9860cbdc506cc4c8bf0e785_1_BB.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="DeadOn RTC - DS3234 Breakout-v11" modelIndex="85413470" path="DeadOn RTC - DS3234 Breakout-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_601e7a881b80add48eccaee5fd8c8ddd_1_48" modelIndex="85413471" path="Adafruit-_601e7a881b80add48eccaee5fd8c8ddd_1_48.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_0e7172013dde2cd76ef62b4f2c9363a1_1_70" modelIndex="85413472" path="Adafruit-_0e7172013dde2cd76ef62b4f2c9363a1_1_70.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="ky_006_1" modelIndex="85413473" path="ky_006_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_31f3b1413768bdb56ec3a02ef4111a72_1_36" modelIndex="85413475" path="Adafruit-_31f3b1413768bdb56ec3a02ef4111a72_1_36.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_a17f0d87151f438d20080d5be0d0094a_1_2A" modelIndex="85413476" path="Adafruit-_a17f0d87151f438d20080d5be0d0094a_1_2A.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_3a45c9556281cde0314d936c77350306_1_4E" modelIndex="85413477" path="Adafruit-_3a45c9556281cde0314d936c77350306_1_4E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-slide-switch13" modelIndex="85413478" path="LilyPad-slide-switch13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_a7454345faccae19896a04aeb0d17df5_1_B6" modelIndex="85413480" path="Adafruit-_a7454345faccae19896a04aeb0d17df5_1_B6.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-Button-v12" modelIndex="85413481" path="LilyPad-Button-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun_Soil_Moisture_Sensor" modelIndex="85413483" path="SparkFun_Soil_Moisture_Sensor.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_a1efbc8dadffe078634d750c5d2eb290_13_7C" modelIndex="85413484" path="Adafruit-_a1efbc8dadffe078634d750c5d2eb290_13_7C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-POLAR_LOCK" modelIndex="85413485" path="sparkfun-connectors-m06-polar_lock.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_d247236d7b900100b7a6788512286c77_1_56" modelIndex="85413487" path="Adafruit-_d247236d7b900100b7a6788512286c77_1_56.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="ITG-3200-v11" modelIndex="85413488" path="ITG-3200-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PowerCell-v13" modelIndex="85413489" path="PowerCell Lipo Charger Booster v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_00a9cc1788281242feb97932486b36bf_13_23" modelIndex="85413490" path="Adafruit-_00a9cc1788281242feb97932486b36bf_13_23.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_51c7bfe311c61ef0336338d798cc4f22_1_44" modelIndex="85413491" path="Adafruit-_51c7bfe311c61ef0336338d798cc4f22_1_44.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="bf73a00d2ecd04be25675ebfb2d130c0" modelIndex="85413492" path="Humidity_Sensor_SHT15.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="MonsterMoto-Shield-v12" modelIndex="85413493" path="MonsterMoto-Shield-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="siddacous_156b63fb4b6f4365370fc2e63481c318_1_48" modelIndex="85413494" path="siddacous_156b63fb4b6f4365370fc2e63481c318_1_48.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="router_1" modelIndex="85413495" path="router_1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_2d2e06ec85eeb58fc976969bcb692c3b_13_5C" modelIndex="85413497" path="Adafruit-_2d2e06ec85eeb58fc976969bcb692c3b_13_5C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_c3dd8a954e34f4f4f482441fcf73fdd3_1_9A" modelIndex="85413498" path="adafruit_c3dd8a954e34f4f4f482441fcf73fdd3_1_9A.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Mega_Shield-v13" modelIndex="85413499" path="Mega_Shield-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_817a25fefc5791e61d1254945976f8c8_13_6E" modelIndex="85413500" path="Adafruit-_817a25fefc5791e61d1254945976f8c8_13_6E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_d433d676afbdec0667ce090a5f7aea33_1_3D" modelIndex="85413501" path="Adafruit-_d433d676afbdec0667ce090a5f7aea33_1_3D.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E" modelIndex="85413502" path="Adafruit-_023e7e818b9f1f4a25bc7b8b8475500e_1_8E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_0d258026873b456a8f72e20db40a87a7_2_1D" modelIndex="85413503" path="Adafruit-_0d258026873b456a8f72e20db40a87a7_2_1D.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="AlphaNumericDisplay-v13" modelIndex="85413504" path="AlphaNumericDisplay-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_b6fa443ffa75fbeec71cf64561069de1_1_EF" modelIndex="85413505" path="Adafruit-_b6fa443ffa75fbeec71cf64561069de1_1_EF.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="EasyDriver_v44" modelIndex="85413506" path="EasyDriver_v44.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_5aaef66c75d71329521cce41d766a79b_1_D2" modelIndex="85413507" path="Adafruit-_5aaef66c75d71329521cce41d766a79b_1_D2.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_adae0de6a7454081ff06c1c93d5f2b65_1_8E" modelIndex="85413508" path="Adafruit-_adae0de6a7454081ff06c1c93d5f2b65_1_8E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_7dc9ccc64efab9148dce710583300463_1_C8" modelIndex="85413509" path="Adafruit-_7dc9ccc64efab9148dce710583300463_1_C8.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_71c585c1fcd96242e37a401ef58baf4f_1_53" modelIndex="85413510" path="Adafruit-_71c585c1fcd96242e37a401ef58baf4f_1_53.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_9860344a76e4cd277198a911be9fd70a_1_5F" modelIndex="85413511" path="Adafruit-_9860344a76e4cd277198a911be9fd70a_1_5F.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad Coincell-Battery-v17" modelIndex="85413512" path="LilyPad Coincell-Battery-v17.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_f5a59c24b0cb3b3d92b99dea651644bd_1_FA" modelIndex="85413514" path="Adafruit-_f5a59c24b0cb3b3d92b99dea651644bd_1_FA.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_a1503f09219fcacc17e5718aac49c462_1_0E" modelIndex="85413515" path="Adafruit-_a1503f09219fcacc17e5718aac49c462_1_0E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="NoteModuleID" modelIndex="85413516" path="note.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_13ee4463ea39b8ad5334d5c37833dcc3_1_50" modelIndex="85413517" path="adafruit_13ee4463ea39b8ad5334d5c37833dcc3_1_50.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LSM303 breakout board-v11" modelIndex="85413518" path="LSM303 breakout board-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit_4e95c19bd8e141ea86d2761d24235f36_1_A0" modelIndex="85413519" path="Adafruit_4e95c19bd8e141ea86d2761d24235f36_1_A0.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_c24f72efa69fa2aafe94f16af8cfb704_1_29" modelIndex="85413520" path="Adafruit-_c24f72efa69fa2aafe94f16af8cfb704_1_29.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_6863052f06039a65510f5884fd55569d_1_E2" modelIndex="85413521" path="adafruit_6863052f06039a65510f5884fd55569d_1_E2.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_0cb4b31049bcb63e3e2f9404f57395ad_1_A3" modelIndex="85413522" path="Adafruit-_0cb4b31049bcb63e3e2f9404f57395ad_1_A3.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="ArduinoBluetoothMatev13" modelIndex="85413523" path="ArduinoBluetoothMatev13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_8ec7a3818244ca4e7732fa5976aacd58_2_64" modelIndex="85413524" path="Adafruit-_8ec7a3818244ca4e7732fa5976aacd58_2_64.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_daa8a98712bacf296e406c465515eccc_1_18" modelIndex="85413525" path="Adafruit-_daa8a98712bacf296e406c465515eccc_1_18.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_554aa337fbf70a9916c61aee902fdf64_1_1C" modelIndex="85413526" path="Adafruit-_554aa337fbf70a9916c61aee902fdf64_1_1C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Buzzer-v15" modelIndex="85413527" path="Buzzer-v15.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="mega_pro-v13" modelIndex="85413529" path="mega_pro-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="GSM-Quectel_updateTID_2_v1.3" modelIndex="85413531" path="GSM-Quectel_updateTID_2_v1.3.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMD-STRAIGHT-COMBO" modelIndex="85413532" path="sparkfun-connectors-m06-smd-straight-combo.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMDF" modelIndex="85413534" path="sparkfun-connectors-m06-smdf.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_fbd558818fc12eaadace7bb71a4f9f39_1_94" modelIndex="85413536" path="Adafruit-_fbd558818fc12eaadace7bb71a4f9f39_1_94.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_8106318beffe9690c151e1f455d16d09_1_17" modelIndex="85413537" path="adafruit_8106318beffe9690c151e1f455d16d09_1_17.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_ff481aac37eb64a1248f4142b20dcf45_2_30" modelIndex="85413538" path="Adafruit-_ff481aac37eb64a1248f4142b20dcf45_2_30.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-DigitalIC-ATMEGA128-_SMD" modelIndex="85413539" path="sparkfun-digitalic-atmega128-_smd.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="quadstep-v12" modelIndex="85413541" path="quadstep-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="mp3-trigger-v22" modelIndex="85413542" path="mp3-trigger-v22.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Lilypad_PowerSupply-v18" modelIndex="85413543" path="Lilypad_PowerSupply-v18.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMD-STRAIGHT-ALT" modelIndex="85413545" path="sparkfun-connectors-m06-smd-straight-alt.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_82ef849f42c1a92d9e18c125052c0695_1_04" modelIndex="85413547" path="Adafruit-_82ef849f42c1a92d9e18c125052c0695_1_04.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-DigitalIC-ATMEGA128--SMD" modelIndex="85413548" path="sparkfun-digitalic-atmega128--smd.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_36e193c8cbd814ac9fab8cc2e1374765_5_6C" modelIndex="85413550" path="Adafruit-_36e193c8cbd814ac9fab8cc2e1374765_5_6C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_4d498622f722ff657b7b8be68530192d_7_B4" modelIndex="85413551" path="Adafruit-_4d498622f722ff657b7b8be68530192d_7_B4.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="ProtoShield-v25" modelIndex="85413552" path="ProtoShield-v25.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_24274951ca426707d0ddb2f8a7b0a729_1_43" modelIndex="85413553" path="Adafruit-_24274951ca426707d0ddb2f8a7b0a729_1_43.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_eb29ec9f6e13fc464b9195c87b422f8b_1_AE" modelIndex="85413554" path="Adafruit-_eb29ec9f6e13fc464b9195c87b422f8b_1_AE.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_3d603ca965e83d8db67d0530e9fafb47_1_C7" modelIndex="85413555" path="adafruit_3d603ca965e83d8db67d0530e9fafb47_1_C7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_8da72ed6b228da377b9f6f94da8b8070_1_65" modelIndex="85413556" path="Adafruit-_8da72ed6b228da377b9f6f94da8b8070_1_65.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_2e3ab98cc016fe5ef29afcbd29a5901e_1_73" modelIndex="85413557" path="Adafruit-_2e3ab98cc016fe5ef29afcbd29a5901e_1_73.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PowerIR-v11" modelIndex="85413558" path="PowerIR-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMD" modelIndex="85413559" path="sparkfun-connectors-m06-smd.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_716af6a584aae3934912c772bd005af8_10_9C" modelIndex="85413561" path="Adafruit-_716af6a584aae3934912c772bd005af8_10_9C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMD-FEMALE-V2" modelIndex="85413562" path="sparkfun-connectors-m06-smd-female-v2.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="MIDI_Shield-v13" modelIndex="85413564" path="MIDI_Shield-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_d7a519d131758ce506a871f768d29f75_1_6E" modelIndex="85413566" path="Adafruit-_d7a519d131758ce506a871f768d29f75_1_6E.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="cellular shield-v12" modelIndex="85413567" path="cellular shield-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="pololu0002_a988" modelIndex="85413568" path="pololu0002_a988.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PowerDriver-Shield-v13" modelIndex="85413570" path="PowerDriver-Shield-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_e35262e8d30f9b2a2859ac49f3be69b5_1_81" modelIndex="85413571" path="Adafruit-_e35262e8d30f9b2a2859ac49f3be69b5_1_81.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_7e4e9c15920efa1ec265cff2ed46fc39_1_BB" modelIndex="85413572" path="Adafruit-_7e4e9c15920efa1ec265cff2ed46fc39_1_BB.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_1fae3c54fbd038bc866841e9f6e15bd3_1_36" modelIndex="85413573" path="Adafruit-_1fae3c54fbd038bc866841e9f6e15bd3_1_36.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_46ab47b280cdca75301e29c6600d5f8a_1_47" modelIndex="85413574" path="Adafruit-_46ab47b280cdca75301e29c6600d5f8a_1_47.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Passives-RPACK*--BUSSED-SIP-PTH-5" modelIndex="85413575" path="sparkfun-passives-rpack_--bussed-sip-pth-5.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-Light Sensor-v13" modelIndex="85413576" path="LilyPad-Light Sensor-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="FloraUV_14f31bb1408ba13d216e487cb1a1f515_1_DC" modelIndex="85413578" path="FloraUV_14f31bb1408ba13d216e487cb1a1f515_1_DC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_72e1acff0cabd358d71a9287e82613d1_1_C2" modelIndex="85413579" path="Adafruit-_72e1acff0cabd358d71a9287e82613d1_1_C2.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_b06e259df6ffe6962a99d70772584b32_1_A0" modelIndex="85413580" path="Adafruit-_b06e259df6ffe6962a99d70772584b32_1_A0.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_e398de3f187ea5f1f3aababf5ffa3be0_1_F7" modelIndex="85413581" path="Adafruit-_e398de3f187ea5f1f3aababf5ffa3be0_1_F7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_e201a58247c9814000cd53d2c2931835_1_16" modelIndex="85413582" path="Adafruit-_e201a58247c9814000cd53d2c2931835_1_16.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_53c75a42fecb65d8cb9b57d31fd0dd46_1_BD" modelIndex="85413583" path="adafruit_53c75a42fecb65d8cb9b57d31fd0dd46_1_BD.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_623e038f5ff7c519951219eadc98ce14_1_AC" modelIndex="85413584" path="Adafruit-_623e038f5ff7c519951219eadc98ce14_1_AC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_1baecd68664535ae6b87dd514725a1f4_1_D7" modelIndex="85413585" path="Adafruit-_1baecd68664535ae6b87dd514725a1f4_1_D7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_e41a567d303ecb87cfc52c023ccd5e7f_1_B0" modelIndex="85413586" path="adafruit_e41a567d303ecb87cfc52c023ccd5e7f_1_B0.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_aea40e77a33212757db2b2d068d1ea4d_1_BC" modelIndex="85413587" path="Adafruit-_aea40e77a33212757db2b2d068d1ea4d_1_BC.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad Battery-Connect-v11" modelIndex="85413588" path="LilyPad Battery-Connect-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PowerSupply-Lipo-v15" modelIndex="85413590" path="PowerSupply-Lipo-v15.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_c3619f78a5ab3e30edeb119f1476fc4f_1_70" modelIndex="85413592" path="Adafruit-_c3619f78a5ab3e30edeb119f1476fc4f_1_70.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="lm2574_soic_139fde836b26224f66fa149e18beb2eb_2" modelIndex="85413593" path="lm2574_soic_139fde836b26224f66fa149e18beb2eb_2.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-EM406" modelIndex="85413595" path="sparkfun-connectors-m06-em406.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_f02004e68d5947250fc770f9edac7c3c_1_84" modelIndex="85413597" path="Adafruit-_f02004e68d5947250fc770f9edac7c3c_1_84.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_6db9ac55adc87a45b014156ca8ef42e0_1_B6" modelIndex="85413598" path="Adafruit-_6db9ac55adc87a45b014156ca8ef42e0_1_B6.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="FTDI Basic-v13_lily" modelIndex="85413599" path="FTDI Basic-v13_lily.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit_e5cbf122f061057c8a33deea2899e76e_1_20" modelIndex="85413600" path="Adafruit_e5cbf122f061057c8a33deea2899e76e_1_20.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="PWM-Shield-v12" modelIndex="85413601" path="PWM-Shield-v12.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="RFID_USB_Reader-v14" modelIndex="85413602" path="RFID_USB_Reader-v14.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_3704b395faf750deb405c11ffc5ca106_1_49" modelIndex="85413603" path="Adafruit-_3704b395faf750deb405c11ffc5ca106_1_49.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-SMD-STRAIGHT" modelIndex="85413604" path="sparkfun-connectors-m06-smd-straight.fzp" flippedSMD="true">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_1d6a13ed47b68439b62684970cb76f4b_1_D7" modelIndex="85413606" path="Adafruit-_1d6a13ed47b68439b62684970cb76f4b_1_D7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_7cb1537a9b3bfce1c5784d2f8adb02ea_1_78" modelIndex="85413607" path="Adafruit-_7cb1537a9b3bfce1c5784d2f8adb02ea_1_78.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_188853bab86e1c9d356b60caa91fb4cc_1_96" modelIndex="85413608" path="adafruit_188853bab86e1c9d356b60caa91fb4cc_1_96.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="SparkFun-Connectors-M06-RA_LOCK" modelIndex="85413609" path="sparkfun-connectors-m06-ra_lock.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_4b077e644ae2dc188e9f4eb42393a5df_1_A0" modelIndex="85413611" path="Adafruit-_4b077e644ae2dc188e9f4eb42393a5df_1_A0.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_2c6b9ea3b562d51afdd0d80c4014c448_1_86" modelIndex="85413612" path="Adafruit-_2c6b9ea3b562d51afdd0d80c4014c448_1_86.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_17c720b589ba234a927a8f5224094006_1_68" modelIndex="85413613" path="Adafruit-_17c720b589ba234a927a8f5224094006_1_68.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_dec6e07caa18710dd0e6c1245adac4cf_1_C7" modelIndex="85413614" path="Adafruit-_dec6e07caa18710dd0e6c1245adac4cf_1_C7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_83631d353bf40441bed3923ba54de296_1_8C" modelIndex="85413615" path="Adafruit-_83631d353bf40441bed3923ba54de296_1_8C.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad_LED-v14" modelIndex="85413616" path="LilyPad_LED-v14.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="BMP085 Breakout-v13" modelIndex="85413618" path="BMP085 Breakout-v13.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="LilyPad-Accelerometer-v17" modelIndex="85413619" path="LilyPad-Accelerometer-v17.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_caea382ff82e4539d514ce5c84bf3e68_1_33" modelIndex="85413621" path="Adafruit-_caea382ff82e4539d514ce5c84bf3e68_1_33.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="GPSShield-v15" modelIndex="85413622" path="GPSShield-v15.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="audiojack_breakout-v11" modelIndex="85413623" path="audiojack_breakout-v11.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_620b375afb32d6315606c142190a9622_1_1D" modelIndex="85413624" path="Adafruit-_620b375afb32d6315606c142190a9622_1_1D.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_b12ec7f7dc33b47b865b960c500326f9_1_AA" modelIndex="85413625" path="Adafruit-_b12ec7f7dc33b47b865b960c500326f9_1_AA.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Adafruit-_0f8d4938fec6bf5f65c841642b8a44bb_1_58" modelIndex="85413626" path="Adafruit-_0f8d4938fec6bf5f65c841642b8a44bb_1_58.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="Gas_Sensor_Breakout-v12" modelIndex="85413627" path="Gas_Sensor_Breakout-v12.fzp">
+            <views/>
+        </instance>
+    </instances>
+</module>

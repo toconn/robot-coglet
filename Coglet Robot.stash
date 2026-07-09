@@ -4,28 +4,65 @@
 <*>Meetup<>
 
 <*><doc?>Coglet<>
+<doc?>Elegoo Smart Robot Car<>
 <doc?>LeRobot Robot Arm<><>
+
+<*><doc? "prototype parts list">Parts List<>
+<doc? "prototype parts">Parts<>
+<doc?>Prototype - ESP32-C6<>
+<doc?>Prototype - ESP32-S3-WROOM-2<><>
 
 
 # Next
 
-## Next - Bring
-
-<*>I-Fix-It Tools
-Electronics<>
-
-<*>Arduino<>
-
-
-## Next - Buy
-
-ESP + Screen + Camera:
-<*><l https://www.waveshare.com>waveshare.com<>  ❯  <l https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668>ESP32-S3 2inch Capacitive Touch Display Development Board<>  $22<>
-
-RP2040 Kit:
-
 
 # Meetup
+
+### 2026.06.23
+
+Servos
+
+Rick, Sam, Naveen, Neil, Steve
+
+
+#### 2026.06.23 - Motors
+
+When shut down, that is resistance by the collapsing magnetic field
+<*><!>Causes voltage back through the system!<>
+Could be 100v (low amps)
+Requires protective diode<>
+
+Turn on Amperage
+- amperage to get it started
+
+Operating Voltage
+- min voltage that it continues to turn
+
+
+Example
+TOA - 1 amp
+OV - 
+
+#### 2026.06.23 - Servo
+
+<*>3 Wires
+Microcontroller
+Uses potentiometer to measure angle
+Signal is PWM (pulse width modulated)<>
+
+
+Circuit Board
+- Integrated H-Bridge
+
+
+#### 2026.06.23 - Servo - Diagram, Guide
+
+<l>https://howtomechatronics.com/how-it-works/how-servo-motors-work-how-to-control-servos-using-arduino/<>
+
+PID Loop
+- requires 4 wire
+- but there is a cheat that can help
+
 
 ### 2026.05.12
 
@@ -113,57 +150,9 @@ ESP32 + UNO car stack
 
 
 
-# Elegoo Smart Robot Car
-
-### Gear
-
-18650 battery x2
-Arduino
-ESP32 (for camera, wifi)
-Ultrasound
-Camera
-
-
-### Workings - sensors
-
-arduino
-- reads settings
-- sends as json
-
-
-### Computer Software
-
-NPM
-<*>Converts incoming TCP
-To websocket<>
-
-for browser
-
-
-### Port
-
-5173
-
-
-### ELEGOO Smart Robot Car Kit V4.0
-
-Car:
-<l>https://us.elegoo.com/products/elegoo-smart-robot-car-kit-v-4-0<>
-
-Tutorial:
-<l>https://www.elegoo.com/blogs/arduino-projects/elegoo-smart-robot-car-kit-v4-0-tutorial<>
-
-
-### Rick's Github & Code
-
-<l https://github.com>github<>  ❯  <l https://github.com/ricklon>ricklon<>  ❯
-
-<in><*><l https://github.com/ricklon/smartcar4activities>smartcar4activities<><>
-
-<*><l https://github.com/ricklon/agent-hub>agent-hub<>
-<l https://github.com/ricklon/xiaozhi-esp32>xiaozhi-esp32<><><>
-
 # Coglet
+
+<image "Coglet.jpg">
 
 ## Coglet Project
 
@@ -290,6 +279,8 @@ Hardware for prototyping IoT, XiaoZhi AI.
 <image "XiaoZhi AI - Wiring Diagram.jpg">
 
 <l>https://github.com/78/xiaozhi-esp32/blob/main/docs/v1/wiring2.jpg<>
+@
+@ image, circuit board
 
 
 ### XiaoZhi Server
@@ -309,18 +300,249 @@ Audio - Received over WebSocket<>
 # Prototypes
 
 
-### Prototype - Audio - Parts List
+## Prototype - Audio - Parts List
 
-Parts:
+<b>Parts:<>
+
 <*>ESP32-S3
 Mic - INMP441
 Amp - MAX98357A I²S
 Speaker<>
 
-Parts - Adafruit:
+<b>Parts - Adafruit:<>
+
 <*><l https://www.adafruit.com/product/6049>ICS-43434<> $5 (Better than INPM441)
 <l https://www.adafruit.com/product/3006>Amp - MAX98357A<> $6
-<l https://www.adafruit.com/product/3351>Speaker, 3W<> $4<>
+<l https://www.adafruit.com/product/3351>Speaker, 3W<> $4
+<l https://www.adafruit.com/product/5364>ESP32-S3-Wroom-2<> (MPU) $20<>
+
+Buy:
+
+<*><strike><l https://www.adafruit.com/product/4711>TLV62569 3.3 Buck Converter Breakout<> (steps down voltage to 3.3v), $4<>
+<l https://www.adafruit.com/product/276>5V 2A Switching Power Supply<> $8
+<l https://www.adafruit.com/product/373>Breadboard-friendly 2.1mm DC barrel jack<> $1<>
+
+<hl>Read:<>
+TLV62569 originally recommended. But a buck is switched power — extra ripple when paired with switching power supply. Since your 3.3V draw is low and you've got mics, use an LDO for the 3.3V (analog) rail instead (e.g., MCP1700). LDOs have high PSRR — they actively scrub the switcher's ripple. Negligible heat at low current, simpler, quieter. Keep a buck only if some 3.3V load is genuinely current-hungry.
+
+
+
+## Prototype Parts
+
+### MPU - ESP32-C6
+
+<image "MPU - ESP32-C6 - Pinout.png">
+
+
+### MPU - ESP32-S3-WROOM-2
+<l https://www.adafruit.com>adafruit.com<>  ❯  <l https://www.adafruit.com/product/5364>ESP32-S3-Wroom-2<> 
+<l https://docs.espressif.com>docs.espressif.com<>  ❯  <l https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html>ESP32-S3-DevKitC-1 User Guide<>
+
+ESP32-S3-DevKitC-1
+32MB Flash Ram
+16MB PSRAM
+
+Document: <l "MPU - ESP32-s3-Wroom-2 - Datasheet.pdf">Datasheet.pdf<> (File)
+
+
+<image "MPU - ESP32-S3-DevKitC-1.png">
+
+<image "MPU - ESP32-S3-DevKitC-1 - Pins.jpg">
+
+
+### Amp - MAX98357A I2S
+<l https://www.adafruit.com>adafruit.com<>  ❯  <l https://www.adafruit.com/product/3006>I2S 3W Class D Amplifier Breakout - MAX98357A<>
+
+Power - 5V
+
+
+### Mic - INMP441 SD
+
+<l https://easyelecmodule.com/a-complete-guide-to-the-inmp441-i2s-microphone/>Guide<>
+
+<t><h>Pin<|>Description<>
+SCK<|>Serial data clock for I²S interface
+WS<|>Serial data word selection for I²S interface
+
+L/R<|><{}>Left/right channel selection.
+
+<*>When set to low level: Microphone outputs signal on the left channel of I²S frames.
+When set to high level: Microphone outputs signal on the right channel of I²S frames<><>
+
+SD<|>Serial data output for I²S interface
+VCC<|>Input power supply (1.8V to 3.3V)
+GND<|>Power ground<>
+
+
+
+## ESP32-C6 - Prototype
+
+
+### ESP32-C6 - Wiring
+
+<b>Wiring - Audio I2S:<>
+
+<table striped grid><heading>ESP32 GPIO<|>ESP32 Pin<|>ESP32 Role<|>I2S Signal<|>INMP441<|>MAX98357A<|>Speaker<|>Wire Color<>
+GPIO0<|>D0<|>DOUT<|>SD<|>—<|>DIN<|><|><green>●<> Green
+GPIO1<|>D1<|>BCLK<|>BCLK<|>SCK<|>BCLK<|><|><Yellow>●<> Yellow
+GPIO2<|>D2<|>WS<|>WS<|>WS<|>LRC<|><|><White>●<> White
+GPI21<|>D3<|>DIN<|>SD<|>SD<|>—<|><|><green>●<> Green
+
+(3.3V)<|><hl>?<><|><|>—<|>VDD<|>—<|><|><red>●<> Red
+5V<|>5V<|>5V<|>—<|>—<|>VIN<|><|><red>●<> Red
+GND<|>GND<|>GND<|>—<|>GND<|>GND<|><|><black>●<> Black
+GND<|>—<|>—<|>—<|>L/R<|><|><|><black>●<> Black
+—<|>—<|>—<|>—<|>—<|>GAIN<|><|> 
+—<|>—<|>—<|>—<|>—<|>SD_MODE<|><|> 
+—<|>—<|>—<|>—<|>—<|>+/−<|>Speaker +/-<|> <>
+
+<t><h>GPIO<|>Pin<|>Connects To<|>Purpose<>
+GPIO0<|>D0<|>MAX98357A DIN<|>Speaker Data
+GPIO1<|>D1<|>BCLK<|>Bit Cloc, Both
+GPIO2<|>D2<|>WS / LRC<|>Word Select, Both
+GPIO21<|>D3<|>INMP441 SD<|>Mic Data
+
+5V<|>-<|>MAX98357A VIN<|>Must be <!>5V<>
+GND<|>-<|>Ground, Both, INMP441 L/R<>
+
+
+<b>Wiring - Service Bus - I2C to PCA9685<>
+
+<t><h>GPIO<|>Pin<|>PCI9685<|>Purpose<>
+GPIO22<|>D4<|>SDA
+GPIO23<|>D5<|>SCL
+3V3<|>-<|>VCC<|>Logic Only
+GND<|>-<|>GND<|>Common Ground<>
+@
+@ wires, table, chart
+
+
+### ESP32-C6 - Circuit Diagram
+
+<image "ESP32-C3 - Cirtuit Diagram.png">
+@
+@ actual, wires, wiring
+
+
+
+## ESP32-S3-WROOM-2 - Prototype
+
+### ESP32-S3-WROOM-2 - Wiring Actual
+
+<table striped grid><heading>ESP32 GPIO<|>ESP32 Pin Role<|>I2S Signal<|>INMP441<|>MAX98357A<|>Speaker<|>Wire Color<>
+GPIO4<|>DIN<|>SD<|>SD<|>—<|><|><green>●<> Green
+GPIO5<|>BCLK<|>BCLK<|>SCK<|>BCLK<|><|><Yellow>●<> Yellow
+GPIO6<|>WS<|>WS<|>WS<|>LRC<|><|><White>●<> White
+GPIO7<|>DOUT<|>SD<|>—<|>DIN<|><|><green>●<> Green
+(3.3V)<|>3V 3<|>—<|>VDD<|>—<|><|><red>●<> Red
+5V<|>5V<|>—<|>—<|>VIN<|><|><red>●<> Red
+GND<|>GND<|>—<|>GND<|>GND<|><|><black>●<> Black
+GND<|>—<|>—<|>L/R<|><|><|><black>●<> Black
+—<|>—<|>—<|>—<|>GAIN<|><|> 
+—<|>—<|>—<|>—<|>SD_MODE<|><|> 
+—<|>—<|>—<|>—<|>+/−<|>Speaker +/-<|> <>
+
+
+<bold>Reminders:<>
+
+<bullet>3.3V → From ESP32 (not separate power)
+INMP441 → <bold>3.3V only<>
+MAX98357A → <bold>5V<> for full output
+Verify GPIO6/7 aren't flash-bound (classic ESP32 problem; safe on S3/C3/C6).
+Shared BCLK/WS ⇒ mic and amp must use identical sample rate + bit format.
+GAIN (float = 9 dB)
+Speaker +/− (BTL)<>
+
+GPIO4 and GPIO7 both carry "SD" but in opposite directions — DIN reads, DOUT writes. The I2S bus distinguishes direction by pin role, not signal name.
+
+<bold>Legend:<>
+
+<bullet><bold>BTL<>: Bridge-Tied Load — never ground speaker −
+<bold>SD_MODE<>: shutdown + channel-select pin
+<bold>GAIN<>: output gain-select pin<>
+@
+@ wires, chart, table
+
+
+### ESP32-S3-WROOM-2 - Circuit Diagram
+
+<image "ESP32-S3-WROOM-2 - Circuit Diagram.png">
+@
+@ actual, wires, wiring
+
+
+### Wiring from Rick
+
+That actually rules out the most common culprit — the mic part is fine (the INMP441 path works on your C6 boards as-is). So this isn't a dead mic.
+
+But here's the catch: the GPIO pin numbers don't carry over between boards — only the part does. Each board wires the same INMP441 to whatever pins are convenient, and the firmware has to match. Compare:
+
+<t grid stripe>Signal<|>XIAO C6<|>S3-Eyes<|>this WROOM-2 (current)
+DIN (mic SD)<|>GPIO21<|>GPIO4<|>GPIO4
+BCLK (SCK)<|>GPIO1<|>GPIO2<|>GPIO5
+WS (LRC)<|>GPIO2<|>GPIO3<|>GPIO6
+DOUT (amp)<|>GPIO0<|>GPIO1<|>GPIO7<>
+
+The WROOM-2 numbers in the third column were placeholder guesses — config.h literally carries the warning "CONFIRM THESE AGAINST THE ACTUAL WIRING." They were never matched to how the mic is physically connected on this board. peak=0 is exactly what you get when the firmware listens on the wrong DIN/BCLK/WS pins.
+
+So the part being identical doesn't help — what matters is which physical GPIO pins on the WROOM-2 board you actually wired the INMP441's SD / SCK / WS (and L/R→GND) into.
+
+
+
+# Elegoo Smart Robot Car
+
+### Gear
+
+18650 battery x2
+Arduino
+ESP32 (for camera, wifi)
+Ultrasound
+Camera
+
+
+### Workings - sensors
+
+arduino
+- reads settings
+- sends as json
+
+
+### Computer Software
+
+NPM
+<*>Converts incoming TCP
+To websocket<>
+
+for browser
+
+
+### Port
+
+5173
+
+
+### ELEGOO Smart Robot Car Kit V4.0
+
+Car:
+<l>https://us.elegoo.com/products/elegoo-smart-robot-car-kit-v-4-0<>
+
+Tutorial:
+<l>https://www.elegoo.com/blogs/arduino-projects/elegoo-smart-robot-car-kit-v4-0-tutorial<>
+
+
+### Rick's Github & Code
+
+<l https://github.com>github<>  ❯  <l https://github.com/ricklon>ricklon<>  ❯
+
+<in><*><l https://github.com/ricklon/smartcar4activities>smartcar4activities<><>
+
+<*><l https://github.com/ricklon/agent-hub>agent-hub<>
+<l https://github.com/ricklon/xiaozhi-esp32>xiaozhi-esp32<><><>
+
+
+<b>ESP32 Board:<>
+
+<*><l https://ricklon.github.io/xiaozhi-esp32/>Xiao Zhi ESP32<>  ❯  <l https://ricklon.github.io/xiaozhi-esp32/board-c6-eyes.html>C6 Eyes Board<><>
 
 
 

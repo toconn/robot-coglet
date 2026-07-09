@@ -1,0 +1,63 @@
+%% xiaozhi-esp32 — major hardware components
+%% Generic interactive-device topology; exact parts vary per board.
+graph TD
+    subgraph SoC["ESP32 SoC (e.g. ESP32-S3 / P4)"]
+        CPU["CPU cores<br/>(FreeRTOS tasks)"]
+        PSRAM["PSRAM<br/>(audio buffers, models)"]
+        FLASH["Flash<br/>(firmware, NVS, assets)"]
+        WIFI["WiFi + BT radio"]
+    end
+
+    subgraph AudioHW["Audio path"]
+        MIC["Microphone(s)"]
+        ACODEC["Audio codec chip<br/>ES8311 / ES8388 (I2S + I2C)"]
+        AMP["Speaker amp"]
+        SPK["Speaker"]
+    end
+
+    subgraph UIHW["User interface"]
+        SCREEN["Display<br/>LCD / OLED / e-paper (SPI/I2C)"]
+        LEDS["LED / RGB strip (GPIO)"]
+        BTN["Buttons / boot button (GPIO)"]
+        KNOB["Knob / encoder (optional)"]
+        CAM["Camera (optional, DVP/MIPI)"]
+    end
+
+    subgraph Power["Power"]
+        BATT["Battery (LiPo)"]
+        PMIC["PMIC / charger<br/>AXP2101 / SY6970 (I2C)"]
+        ADC["Battery ADC monitor"]
+    end
+
+    subgraph NetHW["Connectivity (board-dependent)"]
+        ANT["WiFi antenna"]
+        MODEM["4G/LTE modem<br/>ML307 (cellular boards)"]
+    end
+
+    subgraph Actuators["Robot actuators (e.g. otto-robot)"]
+        SERVO["Servos / motors (GPIO PWM)"]
+    end
+
+    MIC --> ACODEC
+    ACODEC -- I2S --> CPU
+    CPU -- I2S --> ACODEC
+    ACODEC --> AMP --> SPK
+
+    CPU -- SPI/I2C --> SCREEN
+    CPU -- GPIO --> LEDS
+    BTN -- GPIO --> CPU
+    KNOB -- GPIO --> CPU
+    CAM -- DVP/MIPI --> CPU
+
+    BATT --> PMIC
+    PMIC -- I2C --> CPU
+    PMIC --> ADC -- ADC --> CPU
+    PMIC --> SoC
+
+    WIFI --- ANT
+    MODEM -- UART --> CPU
+
+    CPU -- GPIO PWM --> SERVO
+
+    PSRAM --- CPU
+    FLASH --- CPU

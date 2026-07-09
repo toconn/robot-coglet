@@ -1,0 +1,470 @@
+# XiaoZhi ESP32 — Lookup
+<meta>index: none<>
+
+Quick-reference for the device-side firmware. Companion to <c>xiaozhi-esp32-architecture.stash<>.
+
+## Software Components
+
+### Application
+
+Singleton orchestrator running the main event loop.
+
+<*><c>main/application.cc/.h<>; entry from <c>main/main.cc<>.
+Event-driven: waits on a FreeRTOS event group (~13 <c>MAIN_EVENT_*<> bits).
+<c>Schedule()<> posts callbacks to run single-threaded on the main task.
+Owns Protocol, AudioService, Ota, state machine; references Board + McpServer.<>
+
+### DeviceStateMachine
+
+Validated lifecycle state machine.
+
+<*><c>main/device_state_machine.cc/.h<>, <c>device_state.h<>.
+States: Starting, WifiConfiguring, Idle, Connecting, Listening, Speaking, Upgrading, Activating, AudioTesting, FatalError.
+Rejects invalid transitions; notifies listeners (observer pattern).<>
+
+### Board
+
+Abstract hardware abstraction layer (HAL).
+
+<*><c>main/boards/common/board.h<>; ~90 concrete subclasses in <c>main/boards/<>.
+Exposes <c>GetAudioCodec<>, <c>GetDisplay<>, <c>GetLed<>, <c>GetNetwork<>, <c>GetCamera<>.
+Selected at build time via Kconfig + CMake; registered with <c>DECLARE_BOARD<>.
+Base variants: WifiBoard, Ml307Board (cellular), DualNetworkBoard.<>
+
+### Protocol
+
+Abstract transport to the server.
+
+<*><c>main/protocols/<>; chosen at runtime from OTA config (<c>application.cc:480<>).
+WebSocket: JSON control + binary Opus on one connection.
+MQTT+UDP: JSON over MQTT, AES-CTR encrypted Opus over UDP.
+Typed JSON messages: hello, goodbye, listen, abort, mcp.<>
+
+### AudioService
+
+Real-time audio pipeline.
+
+<*><c>main/audio/audio_service.cc/.h<>.
+Three FreeRTOS tasks: input (mic), output (speaker), Opus codec.
+Uplink: mic → resample 16k → wake/processor → encode → send queue.
+Downlink: decode queue → Opus decode → resample → playback.<>
+
+### WakeWord
+
+Swappable wake-word engine.
+
+<*><c>main/audio/wake_words/<>; compile-time selection.
+Implementations: AfeWakeWord, EspWakeWord, CustomWakeWord.
+Fed 10ms PCM chunks; fires a callback on keyword.<>
+
+### AudioProcessor
+
+Voice front-end (VAD / AEC / NS).
+
+<*><c>main/audio/processors/<>; <c>AfeAudioProcessor<> or pass-through <c>NoAudioProcessor<>.
+Emits clean PCM + VAD state-change callbacks.
+AEC modes: off, device-side, server-side (mutually exclusive).<>
+
+### AudioCodec
+
+Codec-chip driver (HAL).
+
+<*><c>main/audio/codecs/<>; e.g. Es8311, Es8388, Box, Dummy.
+I2S audio + I2C control; input gain, output volume, power gating.<>
+
+### Opus codec
+
+On-the-wire audio compression.
+
+<*>16kHz mono, 60ms frames, VBR + DTX enabled.
+Encode for uplink, decode for downlink; resampling around it.<>
+
+### McpServer
+
+Registry of tools the server AI can call.
+
+<*><c>main/mcp_server.cc/.h<>; singleton.
+<c>AddTool(name, description, properties, callback)<>; typed PropertyList.
+Common tools in <c>AddCommonTools()<>; board tools in <c>InitializeTools()<>.<>
+
+### Ota
+
+Activation, config fetch, firmware update.
+
+<*><c>main/ota.cc/.h<>; supplies the server endpoint + transport choice.
+Fetches MQTT/WebSocket config; drives the Activating/Upgrading states.<>
+
+### Settings
+
+Persistent key/value store.
+
+<*><c>main/settings.cc/.h<>; backed by NVS flash.
+Holds server URL, token, protocol version, device config.<>
+
+### Display
+
+UI rendering.
+
+<*><c>main/display/<>; LCD, OLED, LVGL, and emoji-face variants.
+Status bar, chat messages, notifications, emotions.<>
+
+### Led
+
+Indicator output.
+
+<*><c>main/led/<>; single GPIO LED or addressable strip.
+Reflects device state (idle/listening/speaking).<>
+
+### assets
+
+Bundled resources.
+
+<*><c>main/assets.cc<>, <c>main/assets/<>; sounds, fonts, language strings.
+Localized prompts/alerts; startup and error sounds.<>
+
+## Hardware Components
+
+### ESP32 SoC
+
+Main processor running the firmware.
+
+<*>Variants: ESP32, ESP32-S3, ESP32-P4, C-series.
+Runs FreeRTOS; integrated WiFi/BT on most variants.<>
+
+### PSRAM
+
+External RAM for large buffers.
+
+<*>Holds audio queues and wake-word/AFE models.<>
+
+### Flash
+
+Non-volatile program + data storage.
+
+<*>Firmware image, NVS partition, bundled assets.<>
+
+### Microphone
+
+Audio input transducer.
+
+<*>One or more mics; may include a reference channel for AEC.<>
+
+### Audio codec chip
+
+Analog-to-digital / digital-to-analog audio interface.
+
+<*>e.g. ES8311, ES8388; I2S data + I2C control.<>
+
+### Speaker amplifier
+
+Drives the speaker from codec output.
+
+<*>Often integrated with or paired to the codec.<>
+
+### Speaker
+
+Audio output transducer.
+
+<*>Plays decoded TTS replies and system sounds.<>
+
+### Display panel
+
+Visual output.
+
+<*>LCD, OLED, or e-paper; SPI or I2C interface.<>
+
+### LED / RGB strip
+
+Status lighting.
+
+<*>Single LED or addressable strip on a GPIO.<>
+
+### Buttons
+
+Physical input.
+
+<*>Boot/function buttons on GPIO; press-to-talk, config.<>
+
+### Knob / encoder
+
+Rotary input (optional).
+
+<*>Volume or menu control on some boards.<>
+
+### Camera
+
+Image capture (optional).
+
+<*>DVP or MIPI interface; feeds the take-photo tool.<>
+
+### Battery
+
+Portable power source.
+
+<*>LiPo on mobile boards; reported via status tool.<>
+
+### PMIC / charger
+
+Power management + charging.
+
+<*>e.g. AXP2101, SY6970; I2C-controlled.<>
+
+### Battery ADC monitor
+
+Battery level sensing.
+
+<*>ADC reads cell voltage; charging/discharging detection.<>
+
+### WiFi / BT radio
+
+Wireless connectivity.
+
+<*>Built into the SoC; needs an antenna.<>
+
+### 4G/LTE modem
+
+Cellular connectivity (optional).
+
+<*>ML307 module over UART; for ML307Board/DualNetworkBoard.<>
+
+### Servos / motors
+
+Robot actuators (optional).
+
+<*>GPIO PWM driven; e.g. otto-robot legs/movements.<>
+
+## Acronyms
+
+### ADC
+
+Analog-to-Digital Converter — reads battery voltage, analog mic.
+
+### AEC
+
+Acoustic Echo Cancellation — removes speaker echo from the mic.
+
+### AES
+
+Advanced Encryption Standard — AES-CTR encrypts UDP audio.
+
+### AFE
+
+Audio Front-End — ESP-ADF DSP block (AEC + NS + VAD + wake word).
+
+### BT
+
+Bluetooth — radio integrated in most ESP32 variants.
+
+### DTX
+
+Discontinuous Transmission — Opus skips frames during silence.
+
+### DVP
+
+Digital Video Port — parallel camera interface.
+
+### FEC
+
+Forward Error Correction — Opus redundancy (disabled here).
+
+### GPIO
+
+General-Purpose Input/Output — generic SoC pins.
+
+### HAL
+
+Hardware Abstraction Layer — the Board interface.
+
+### I2C
+
+Inter-Integrated Circuit — control bus for codec, PMIC, sensors.
+
+### I2S
+
+Inter-IC Sound — serial audio bus to the codec.
+
+### IDF
+
+ESP-IDF, Espressif IoT Development Framework — the build/runtime SDK.
+
+### LLM
+
+Large Language Model — the server-side reasoning engine.
+
+### LVGL
+
+Light and Versatile Graphics Library — UI toolkit for displays.
+
+### MCP
+
+Model Context Protocol — how the AI invokes device tools.
+
+### MIPI
+
+Mobile Industry Processor Interface — camera/display serial interface.
+
+### MQTT
+
+Message Queuing Telemetry Transport — control-message transport.
+
+### NS
+
+Noise Suppression — AFE background-noise reduction.
+
+### NVS
+
+Non-Volatile Storage — key/value flash partition for settings.
+
+### OTA
+
+Over-The-Air — remote activation/config/firmware update.
+
+### PCM
+
+Pulse-Code Modulation — raw uncompressed audio samples.
+
+### PMIC
+
+Power Management IC — battery charging and rail control.
+
+### PSRAM
+
+Pseudo-Static RAM — external RAM for buffers/models.
+
+### PWM
+
+Pulse-Width Modulation — drives servos and backlight.
+
+### RGB
+
+Red Green Blue — addressable LED color model.
+
+### SoC
+
+System on Chip — the ESP32 itself.
+
+### SPI
+
+Serial Peripheral Interface — fast bus for displays.
+
+### SSRC
+
+Synchronization Source — stream id in the UDP audio header.
+
+### STT
+
+Speech-to-Text — server transcription stage.
+
+### TLS
+
+Transport Layer Security — encrypts MQTT (port 8883).
+
+### TTS
+
+Text-to-Speech — server speech-synthesis stage.
+
+### UART
+
+Universal Asynchronous Receiver/Transmitter — link to the 4G modem.
+
+### UDP
+
+User Datagram Protocol — carries encrypted Opus in MQTT mode.
+
+### UUID
+
+Universally Unique Identifier — software-generated device id.
+
+### VAD
+
+Voice Activity Detection — detects speech start/stop.
+
+### VBR
+
+Variable Bit Rate — Opus adapts bitrate to content.
+
+## Terms
+
+### Activation
+
+First-connect flow that registers the device and fetches server config.
+
+<*>Driven by Ota; shows an activation code; Activating state.<>
+
+### Audio channel
+
+An open bidirectional Opus session with the server.
+
+<*>Opened via a hello handshake; closed with goodbye.<>
+
+### Board
+
+A concrete hardware definition compiled into the firmware.
+
+<*>One directory per board: config.h, config.json, board .cc.<>
+
+### DECLARE_BOARD
+
+Macro that registers a board's factory.
+
+<*>Defines <c>create_board()<> returning the selected board instance.<>
+
+### Event group
+
+FreeRTOS bitmask the main loop blocks on.
+
+<*>Other tasks set bits to hand work to Application.<>
+
+### FreeRTOS
+
+The real-time OS underlying tasks and queues.
+
+<*>Audio runs on dedicated pinned, prioritized tasks.<>
+
+### Hello message
+
+JSON handshake that opens the audio channel.
+
+<*>Advertises features (aec, mcp) and audio params; server replies with session.<>
+
+### Kconfig
+
+Build-time configuration menu system.
+
+<*>Selects board, AEC mode, wake-word/processor variants.<>
+
+### Listening mode
+
+How a listen session ends.
+
+<*>auto-stop (VAD), manual-stop (button), realtime (needs AEC).<>
+
+### Opus
+
+The audio codec used on the wire.
+
+<*>16kHz mono, 60ms frames; small packets vs raw PCM.<>
+
+### Schedule
+
+Post a callback onto the main task.
+
+<*>Keeps orchestration single-threaded and lock-light.<>
+
+### Tool
+
+A named callback the server AI can invoke via MCP.
+
+<*>Typed parameters; returns bool/int/string/JSON/image.<>
+
+### Wake word
+
+Keyword that transitions the device into listening.
+
+<*>Detected on-device by the wake-word engine.<>
+
+### Server
+
+The remote xiaozhi-esp32-server backend.
+
+<*>Runs STT + LLM + TTS; issues tool calls back to the device.<>

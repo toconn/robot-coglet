@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.7.2026-04-14.CD-2576-0-394a8bb4" icon="Mine.png">
+    <title>My Parts</title>
+    <instances>
+        <instance moduleIdRef="ESP32-S3-DevKitC-1-N8R8-v1" modelIndex="5799" path="ESP32-S3-DevKitC-1-N8R8-v1.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="adafruit_9a4ae3187ff9cf8dabbd6d3535bb2380_7" modelIndex="85411835" path="adafruit_9a4ae3187ff9cf8dabbd6d3535bb2380_7.fzp">
+            <views/>
+        </instance>
+        <instance moduleIdRef="inmp441_359c3e55fc3fb1c871b515800240639f_4" modelIndex="85411837" path="inmp441_359c3e55fc3fb1c871b515800240639f_4.fzp">
+            <views/>
+        </instance>
+    </instances>
+</module>
